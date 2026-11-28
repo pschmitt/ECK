@@ -47,6 +47,25 @@ int main(void) {
     assert(hybrid_chord(POS_Z, false, true, true, false, &slot) == CHORD_NONE);
     // Fn+1 without Ctrl is F1 for the host.
     assert(hybrid_chord(POS_1, false, false, false, false, &slot) == CHORD_NONE);
+
+    // Bluetooth keycodes: VIA custom keycodes 2-8 (after System 1 and 2), same actions as the chords.
+    assert(HHKB_BT_1 == 0x7E02 && HHKB_BT_4 == 0x7E05 && HHKB_BT_USB == 0x7E06);
+    assert(HHKB_BT_PAIR == 0x7E07 && HHKB_BT_CANCEL == 0x7E08);
+    assert(hybrid_bt_key(HHKB_BT_1, false, false, false, &slot) == CHORD_SELECT && slot == 1);
+    assert(hybrid_bt_key(HHKB_BT_4, false, false, false, &slot) == CHORD_SELECT && slot == 4);
+    assert(hybrid_bt_key(HHKB_BT_2, false, true, false, &slot) == CHORD_PAIR && slot == 2);
+    assert(hybrid_bt_key(HHKB_BT_3, true, true, false, &slot) == CHORD_DELETE && slot == 3);
+    assert(hybrid_bt_key(HHKB_BT_3, true, false, false, &slot) == CHORD_SELECT); // Delete needs standby
+    assert(hybrid_bt_key(HHKB_BT_USB, false, false, false, &slot) == CHORD_USB);
+    assert(hybrid_bt_key(HHKB_BT_PAIR, false, false, false, &slot) == CHORD_STANDBY);
+    assert(hybrid_bt_key(HHKB_BT_CANCEL, false, false, false, &slot) == CHORD_NONE);
+    assert(hybrid_bt_key(HHKB_BT_CANCEL, false, true, false, &slot) == CHORD_CANCEL);
+    assert(hybrid_bt_key(HHKB_BT_CANCEL, false, false, true, &slot) == CHORD_CANCEL);
+    // Not keycodes: System 1/2, the next free custom keycode, an ordinary key.
+    assert(hybrid_bt_key(0x7E00, false, false, false, &slot) == CHORD_NONE);
+    assert(hybrid_bt_key(0x7E01, false, false, false, &slot) == CHORD_NONE);
+    assert(hybrid_bt_key(0x7E09, false, false, false, &slot) == CHORD_NONE);
+    assert(hybrid_bt_key(K_1, false, false, false, &slot) == CHORD_NONE);
     puts("hybrid chord tests passed");
     return 0;
 }

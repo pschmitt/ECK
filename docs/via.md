@@ -42,6 +42,8 @@ Scan rates are fixed, not settings: 1000 Hz over USB (JIS 500 Hz: its scan takes
 
 **Systems:** assign **System 1** (`0x7E00`) or **System 2** (`0x7E01`) to switch between layers 0/1 and 2/3. Put each selector where the other system can reach it.
 
+**Bluetooth (Hybrid):** **BT 1**-**BT 4** (`0x7E02`-`0x7E05`), **BT USB** (`0x7E06`), **BT Pair** (`0x7E07`) and **BT Cancel** (`0x7E08`) do what Fn + Ctrl + 1-4, 0, Q and X do, on any key: BT Pair, then BT 1-4 pairs that slot (with Delete held, forgets it). They work in Vial too and do nothing on the Classic. Forgetting all hosts and allowing Bluetooth updates stay chords only, so a connected computer can't put them on an ordinary key.
+
 ## Calibration
 
 1. Turn on **Use custom calibration** with all keys released.

@@ -12,6 +12,41 @@
       "name": "System 2",
       "title": "Select System 2",
       "shortName": "Sys 2"
+    },
+    {
+      "name": "BT 1",
+      "title": "Hybrid: Bluetooth slot 1 (in pairing standby: pair it)",
+      "shortName": "BT 1"
+    },
+    {
+      "name": "BT 2",
+      "title": "Hybrid: Bluetooth slot 2 (in pairing standby: pair it)",
+      "shortName": "BT 2"
+    },
+    {
+      "name": "BT 3",
+      "title": "Hybrid: Bluetooth slot 3 (in pairing standby: pair it)",
+      "shortName": "BT 3"
+    },
+    {
+      "name": "BT 4",
+      "title": "Hybrid: Bluetooth slot 4 (in pairing standby: pair it)",
+      "shortName": "BT 4"
+    },
+    {
+      "name": "BT USB",
+      "title": "Hybrid: switch to USB",
+      "shortName": "BT USB"
+    },
+    {
+      "name": "BT Pair",
+      "title": "Hybrid: pairing standby, then BT 1-4 pairs that slot",
+      "shortName": "BT Pair"
+    },
+    {
+      "name": "BT Cancel",
+      "title": "Hybrid: cancel pairing",
+      "shortName": "BT Cncl"
     }
   ],
   "matrix": {

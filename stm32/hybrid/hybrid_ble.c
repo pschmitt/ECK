@@ -864,13 +864,15 @@ static bool passkey_key(uint32_t key) {
     return true;
 }
 
-static bool chord(int pos) {
+static void expire_standby(void) {
     if (s_pair_standby && (TickType_t)(xTaskGetTickCount() - s_standby_at) > pdMS_TO_TICKS(STANDBY_MS)) {
         s_pair_standby = false;
     }
-    uint8_t slot = 0;
-    switch (hybrid_chord(pos, hhkb_ctrl_held(), s_delete_held, s_pair_standby,
-                         (s_flags & BLE_LINK_ST_PAIRING) != 0, &slot)) {
+}
+
+/* Run a chord's action (from the Fn+Ctrl chords or a Bluetooth keycode); false for CHORD_NONE. */
+static bool run_chord(hybrid_chord_t c, uint8_t slot) {
+    switch (c) {
     case CHORD_DELETE:
         command(BLE_LINK_CMD_DELETE_SLOT, &slot, 1);
         hybrid_power_confirm_forget();
@@ -919,7 +921,28 @@ static bool chord(int pos) {
     return true;
 }
 
+static bool chord(int pos) {
+    expire_standby();
+    uint8_t slot = 0;
+    return run_chord(hybrid_chord(pos, hhkb_ctrl_held(), s_delete_held, s_pair_standby,
+                                  (s_flags & BLE_LINK_ST_PAIRING) != 0, &slot),
+                     slot);
+}
+
+/* Bluetooth keycodes (hybrid_chords.h) act on press; neither edge reaches the host. */
+static bool bt_key(uint32_t key, bool pressed) {
+    if (key < HHKB_BT_1 || key > HHKB_BT_CANCEL) return false;
+    if (pressed) {
+        expire_standby();
+        uint8_t slot = 0;
+        run_chord(hybrid_bt_key(key, s_delete_held, s_pair_standby, (s_flags & BLE_LINK_ST_PAIRING) != 0, &slot),
+                  slot);
+    }
+    return true;
+}
+
 bool hybrid_ble_process_key(uint32_t key, bool pressed) {
+    if (bt_key(key, pressed)) return true;
     if (!pressed) return release_swallowed(key);
     if (!passkey_key(key)) return false;
     swallow(key);

@@ -1,6 +1,7 @@
 /* Board event handlers in a fixed order. Matrix: hybrid_power first (key activity, never
  * consumes), then dip_modes (tracks Fn/Ctrl for the chords hybrid_ble checks). */
 #include "events.h"
+#include "hybrid_chords.h"
 
 void events_early_init(void) {
     dip_modes_early_init();
@@ -23,6 +24,8 @@ bool events_matrix_change(uint8_t row, uint8_t col, bool pressed) {
 bool events_process_key(uint32_t key, bool pressed) {
 #ifdef HHKB_HYBRID
     if (hybrid_ble_process_key(key, pressed)) return true;
+#else
+    if (key >= HHKB_BT_1 && key <= HHKB_BT_CANCEL) return true; /* Bluetooth keycodes: no Bluetooth here */
 #endif
     return indicators_process_key(key, pressed);
 }

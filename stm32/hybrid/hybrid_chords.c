@@ -16,3 +16,15 @@ hybrid_chord_t hybrid_chord(int pos, bool ctrl, bool delete_held, bool standby, 
     if (pos == POS_Z && standby && delete_held) return CHORD_CLEAR_ALL;
     return CHORD_NONE;
 }
+
+hybrid_chord_t hybrid_bt_key(uint32_t key, bool delete_held, bool standby, bool pairing, uint8_t *slot) {
+    if (key >= HHKB_BT_1 && key <= HHKB_BT_4) {
+        *slot = (uint8_t)(key - HHKB_BT_1 + 1);
+        if (standby) return delete_held ? CHORD_DELETE : CHORD_PAIR;
+        return CHORD_SELECT;
+    }
+    if (key == HHKB_BT_USB) return CHORD_USB;
+    if (key == HHKB_BT_PAIR) return CHORD_STANDBY;
+    if (key == HHKB_BT_CANCEL) return (standby || pairing) ? CHORD_CANCEL : CHORD_NONE;
+    return CHORD_NONE;
+}
