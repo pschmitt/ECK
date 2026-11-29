@@ -42,7 +42,7 @@ Scan rates are fixed, not settings: 1000 Hz over USB (JIS 500 Hz: its scan takes
 
 **Systems:** assign **System 1** (`0x7E00`) or **System 2** (`0x7E01`) to switch between layers 0/1 and 2/3. Put each selector where the other system can reach it.
 
-**Bluetooth (Hybrid):** **BT 1**-**BT 4** (`0x7E02`-`0x7E05`), **BT USB** (`0x7E06`), **BT Pair** (`0x7E07`) and **BT Cancel** (`0x7E08`) do what Fn + Ctrl + 1-4, 0, Q and X do, on any key: BT Pair, then BT 1-4 pairs that slot (with Delete held, forgets it). **BT Forget All** (`0x7E09`, in pairing standby with Delete held, as Fn + Ctrl + Delete + Z) and **BT Allow Update** (`0x7E0A`, as Fn + Ctrl + U) are this fork's additions: a connected computer could put them on an ordinary key. They work in Vial too and do nothing on the Classic.
+**Bluetooth (Hybrid):** **BT 1**-**BT 4** (`0x7E02`-`0x7E05`), **BT USB** (`0x7E06`), **BT Pair** (`0x7E07`) and **BT Cancel** (`0x7E08`) do what Fn + Ctrl + 1-4, 0, Q and X do, on any key: BT Pair, then BT 1-4 pairs that slot (with Delete held, forgets it). **BT Forget All** (`0x7E09`, in pairing standby with Delete held, as Fn + Ctrl + Delete + Z) and **BT Allow Update** (`0x7E0A`, as Fn + Ctrl + U) are this fork's additions: a connected computer could put them on an ordinary key. They work in Vial too and do nothing on the Classic. Building with `./build.sh hybrid -d HHKB_NO_BT_CHORDS` turns the Fn + Ctrl Bluetooth chords off (1-4, 0, Q, X, Delete + Z, U), so only the keycodes do these things; Fn + Ctrl + W and V stay. Keep the keycodes in the keymap then, or USB stays the only way to switch (with no host paired and no USB host, slot 1 still starts pairing by itself).
 
 ## Calibration
 

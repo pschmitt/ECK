@@ -967,9 +967,14 @@ bool hybrid_ble_matrix_change(uint8_t row, uint8_t col, bool pressed) {
         s_chord_keys &= ~bit;
         return true;
     }
+#ifdef HHKB_NO_BT_CHORDS /* fork build option: Bluetooth only through the keycodes (hybrid_chords.h) */
+    (void)chord;
+    return false;
+#else
     if (!hhkb_fn_held() || !chord(pos)) return false;
     s_chord_keys |= bit;
     return true;
+#endif
 }
 
 /* 1 s on after start-up or a pairing cancel, 4 blinks/s while pairing or waiting for a passkey,
