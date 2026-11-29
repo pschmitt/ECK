@@ -61,10 +61,16 @@ int main(void) {
     assert(hybrid_bt_key(HHKB_BT_CANCEL, false, false, false, &slot) == CHORD_NONE);
     assert(hybrid_bt_key(HHKB_BT_CANCEL, false, true, false, &slot) == CHORD_CANCEL);
     assert(hybrid_bt_key(HHKB_BT_CANCEL, false, false, true, &slot) == CHORD_CANCEL);
+    // Forget all: only in standby with Delete held, as Fn+Ctrl+Delete+Z. Allow update: always.
+    assert(HHKB_BT_FORGET_ALL == 0x7E09 && HHKB_BT_UPDATE == 0x7E0A && HHKB_BT_LAST == HHKB_BT_UPDATE);
+    assert(hybrid_bt_key(HHKB_BT_FORGET_ALL, true, true, false, &slot) == CHORD_CLEAR_ALL);
+    assert(hybrid_bt_key(HHKB_BT_FORGET_ALL, false, true, false, &slot) == CHORD_NONE);
+    assert(hybrid_bt_key(HHKB_BT_FORGET_ALL, true, false, false, &slot) == CHORD_NONE);
+    assert(hybrid_bt_key(HHKB_BT_UPDATE, false, false, false, &slot) == CHORD_ARM_UPDATE);
     // Not keycodes: System 1/2, the next free custom keycode, an ordinary key.
     assert(hybrid_bt_key(0x7E00, false, false, false, &slot) == CHORD_NONE);
     assert(hybrid_bt_key(0x7E01, false, false, false, &slot) == CHORD_NONE);
-    assert(hybrid_bt_key(0x7E09, false, false, false, &slot) == CHORD_NONE);
+    assert(hybrid_bt_key(0x7E0B, false, false, false, &slot) == CHORD_NONE);
     assert(hybrid_bt_key(K_1, false, false, false, &slot) == CHORD_NONE);
     puts("hybrid chord tests passed");
     return 0;

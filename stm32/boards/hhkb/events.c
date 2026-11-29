@@ -25,7 +25,7 @@ bool events_process_key(uint32_t key, bool pressed) {
 #ifdef HHKB_HYBRID
     if (hybrid_ble_process_key(key, pressed)) return true;
 #else
-    if (key >= HHKB_BT_1 && key <= HHKB_BT_CANCEL) return true; /* Bluetooth keycodes: no Bluetooth here */
+    if (key >= HHKB_BT_1 && key <= HHKB_BT_LAST) return true; /* Bluetooth keycodes: no Bluetooth here */
 #endif
     return indicators_process_key(key, pressed);
 }

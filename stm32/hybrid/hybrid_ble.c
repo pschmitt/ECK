@@ -931,7 +931,7 @@ static bool chord(int pos) {
 
 /* Bluetooth keycodes (hybrid_chords.h) act on press; neither edge reaches the host. */
 static bool bt_key(uint32_t key, bool pressed) {
-    if (key < HHKB_BT_1 || key > HHKB_BT_CANCEL) return false;
+    if (key < HHKB_BT_1 || key > HHKB_BT_LAST) return false;
     if (pressed) {
         expire_standby();
         uint8_t slot = 0;

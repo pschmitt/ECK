@@ -22,10 +22,11 @@ typedef enum {
 /* Chord for the key at flat index pos pressed while Fn is held (by position, not keycode). */
 hybrid_chord_t hybrid_chord(int pos, bool ctrl, bool delete_held, bool standby, bool pairing, uint8_t *slot);
 
-/* Bluetooth keycodes: the chords' actions on any key, set in VIA or Vial. Custom keycodes 2-8 of
+/* Bluetooth keycodes: the chords' actions on any key, set in VIA or Vial. Custom keycodes 2-10 of
  * via.json (after System 1 and 2), so the values must not change. BT 1..4 select a slot, or in
- * pairing standby pair it (forget it with Delete held), as Fn+Ctrl+1..4. Forgetting all hosts and
- * allowing Bluetooth updates stay chords only: a host could otherwise put them on any key. */
+ * pairing standby pair it (forget it with Delete held), as Fn+Ctrl+1..4. BT Forget All acts like
+ * Fn+Ctrl+Delete+Z (pairing standby, Delete held), BT Allow Update like Fn+Ctrl+U. As keycodes a
+ * connected host could put these two on any key (fork choice, not upstream). */
 enum {
     HHKB_BT_1 = 0x7E02,
     HHKB_BT_2,
@@ -34,6 +35,9 @@ enum {
     HHKB_BT_USB,
     HHKB_BT_PAIR,
     HHKB_BT_CANCEL,
+    HHKB_BT_FORGET_ALL,
+    HHKB_BT_UPDATE,
+    HHKB_BT_LAST = HHKB_BT_UPDATE,
 };
 
 /* Chord action for a Bluetooth keycode; CHORD_NONE for any other key. */

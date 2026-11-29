@@ -26,5 +26,7 @@ hybrid_chord_t hybrid_bt_key(uint32_t key, bool delete_held, bool standby, bool 
     if (key == HHKB_BT_USB) return CHORD_USB;
     if (key == HHKB_BT_PAIR) return CHORD_STANDBY;
     if (key == HHKB_BT_CANCEL) return (standby || pairing) ? CHORD_CANCEL : CHORD_NONE;
+    if (key == HHKB_BT_FORGET_ALL) return (standby && delete_held) ? CHORD_CLEAR_ALL : CHORD_NONE;
+    if (key == HHKB_BT_UPDATE) return CHORD_ARM_UPDATE;
     return CHORD_NONE;
 }

@@ -47,6 +47,16 @@
       "name": "BT Cancel",
       "title": "Hybrid: cancel pairing",
       "shortName": "BT Cncl"
+    },
+    {
+      "name": "BT Forget All",
+      "title": "Hybrid: in pairing standby with Delete held, forget all hosts",
+      "shortName": "BT Clr"
+    },
+    {
+      "name": "BT Allow Update",
+      "title": "Hybrid: allow firmware updates over Bluetooth for 5 minutes",
+      "shortName": "BT Upd"
     }
   ],
   "matrix": {
