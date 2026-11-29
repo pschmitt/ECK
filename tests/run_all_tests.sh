@@ -87,6 +87,13 @@ clang -std=c11 -Wall -Wextra -Werror -DHHKB_JIS -I "${HHKB_MOCKS_DIR}" -I "$MODU
     -I "${STM32_DIR}/boards/hhkb" "${HHKB_TEST_DIR}/test_dip_modes_jis.c" -o "${HHKB_TEST_DIR}/test_dip_modes_jis"
 "${HHKB_TEST_DIR}/test_dip_modes_jis"
 rm -f "${HHKB_TEST_DIR}/test_dip_modes_jis"
+for jis in "" -DHHKB_JIS; do # HHKB_CHORD_ALT: the chords on the left Alt (ANSI, then JIS)
+    clang -std=c11 -Wall -Wextra -Werror -DHHKB_CHORD_ALT $jis -I "${HHKB_MOCKS_DIR}" -I "$MODULE_SRC_DIR" \
+        -I "${STM32_DIR}/platform" -I "${STM32_DIR}/boards/hhkb" "${HHKB_TEST_DIR}/test_dip_modes_chord_alt.c" \
+        -o "${HHKB_TEST_DIR}/test_dip_modes_chord_alt"
+    "${HHKB_TEST_DIR}/test_dip_modes_chord_alt"
+done
+rm -f "${HHKB_TEST_DIR}/test_dip_modes_chord_alt"
 clang -std=c11 -Wall -Wextra -Werror -I "${STM32_DIR}/platform" -I "${STM32_DIR}/boards/hhkb" -I "${STM32_DIR}/keys" -I "${STM32_DIR}/hybrid" \
     "${HHKB_TEST_DIR}/test_hybrid_chords.c" "${STM32_DIR}/hybrid/hybrid_chords.c" -o "${HHKB_TEST_DIR}/test_hybrid_chords"
 "${HHKB_TEST_DIR}/test_hybrid_chords"

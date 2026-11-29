@@ -106,8 +106,8 @@ static bool held(unsigned pos) { return (s_held >> (pos & 63)) & 1U; }
 
 /* Fn: either Fn key, the left one unless SW2 makes it Ctrl. */
 bool hhkb_fn_held(void) { return held(POS_FN) || (!dip_on(DIP_SW2) && held(POS_FN_LEFT)); }
-#ifdef HHKB_CHORD_ALT /* build option: the Fn chords take the left Alt instead of Ctrl */
-bool hhkb_ctrl_held(void) { return held(POS_LALT); }
+#ifdef HHKB_CHORD_ALT /* build option: the Fn chords take the left Alt, at the left ◇ with SW5 */
+bool hhkb_ctrl_held(void) { return held(dip_on(DIP_SW5) ? POS_LGUI : POS_LALT); }
 #else
 bool hhkb_ctrl_held(void) { return held(dip_on(DIP_SW2) ? POS_FN_LEFT : POS_CTRL); }
 #endif
@@ -121,8 +121,9 @@ static bool held(unsigned pos) { return (s_held >> pos) & 1U; }
 
 /* Fn: the Fn key, or the left ◇ when SW4 makes it Fn. */
 bool hhkb_fn_held(void) { return held(POS_FN) || (dip_on(DIP_SW4) && held(POS_LGUI)); }
-#ifdef HHKB_CHORD_ALT /* build option: the Fn chords take the left Alt instead of Ctrl */
-bool hhkb_ctrl_held(void) { return held(POS_LALT); }
+#ifdef HHKB_CHORD_ALT /* build option: the Fn chords take the left Alt, at the left ◇ with SW5
+                       * (SW4 makes the left ◇ Fn: then there is no left Alt, keep its position) */
+bool hhkb_ctrl_held(void) { return held(dip_on(DIP_SW5) && !dip_on(DIP_SW4) ? POS_LGUI : POS_LALT); }
 #else
 bool hhkb_ctrl_held(void) { return held(POS_CTRL); }
 #endif
