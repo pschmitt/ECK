@@ -106,7 +106,11 @@ static bool held(unsigned pos) { return (s_held >> (pos & 63)) & 1U; }
 
 /* Fn: either Fn key, the left one unless SW2 makes it Ctrl. */
 bool hhkb_fn_held(void) { return held(POS_FN) || (!dip_on(DIP_SW2) && held(POS_FN_LEFT)); }
+#ifdef HHKB_CHORD_ALT /* build option: the Fn chords take the left Alt instead of Ctrl */
+bool hhkb_ctrl_held(void) { return held(POS_LALT); }
+#else
 bool hhkb_ctrl_held(void) { return held(dip_on(DIP_SW2) ? POS_FN_LEFT : POS_CTRL); }
+#endif
 #else
 static uint64_t s_held;
 static uint64_t s_swallowed; /* chord keys whose release is swallowed too */
@@ -117,7 +121,11 @@ static bool held(unsigned pos) { return (s_held >> pos) & 1U; }
 
 /* Fn: the Fn key, or the left ◇ when SW4 makes it Fn. */
 bool hhkb_fn_held(void) { return held(POS_FN) || (dip_on(DIP_SW4) && held(POS_LGUI)); }
+#ifdef HHKB_CHORD_ALT /* build option: the Fn chords take the left Alt instead of Ctrl */
+bool hhkb_ctrl_held(void) { return held(POS_LALT); }
+#else
 bool hhkb_ctrl_held(void) { return held(POS_CTRL); }
+#endif
 #endif
 
 /* Fn+Ctrl+W toggles Mac mode and Win mode (HHK if SW1/SW2 select HHK), blinking 2 or 1 times;
